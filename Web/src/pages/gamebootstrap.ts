@@ -27,6 +27,8 @@ export async function initGame(container: HTMLElement): Promise<void> {
 
     app = new Application();
     await app.init({
+        // PixiJS di suo sceglierebbe WebGL, dove ripiega comunque se il browser non ha WebGPU.
+        preference: 'webgpu',
         background: '#ff1243',
         width: GAME_W,
         height: GAME_H,
